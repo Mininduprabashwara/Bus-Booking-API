@@ -4,8 +4,340 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bus booking</title>
+    <link rel="stylesheet" href="Style/style.css">
 </head>
 <body>
-    
+    <header class="topbar">
+
+    <a class="brand" href="#">
+        <i class="fa-solid fa-bus-simple"></i>
+        <span>Bus Booking</span>
+    </a>
+
+    <button class="mobile-menu" id="mobileMenu">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+        <a class="active" href="#home">Home</a>
+        <a href="#bookings" data-action="bookings">My Bookings</a>
+        <a href="#cancel" data-action="cancel">Cancel Booking</a>
+        <a href="#location" data-action="track">Track Bus</a>
+        <a href="#profile" data-action="profile">Profile</a>
+    </nav>
+
+    <div class="profile-wrap">
+
+        <button class="profile-button" id="profileButton">
+            <span class="avatar">
+                <i class="fa-solid fa-user"></i>
+            </span>
+
+            <span class="welcome">
+                Welcome<br>
+                <strong id="welcomeName">Passenger</strong>
+            </span>
+
+            <i class="fa-solid fa-chevron-down tiny"></i>
+        </button>
+
+        <div class="profile-menu" id="profileMenu">
+            <button data-action="bookings">My Bookings</button>
+            <button data-action="profile">Profile</button>
+            <button data-action="settings">Settings</button>
+            <button class="logout" data-action="logout">Logout</button>
+        </div>
+
+    </div>
+
+</header>
+
+<main id="home">
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <div class="hero-shade"></div>
+
+        <div class="hero-content">
+
+            <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+            <h1>
+                Book Your<br>
+                <span>Bus Ticket</span> Easily!
+            </h1>
+
+            <p class="hero-subtitle">
+                Travel Smart • Travel Comfortably
+            </p>
+
+            <form class="search-panel" id="searchForm">
+
+                <label class="search-field">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>
+                        <small>From</small>
+
+                        <select id="fromLocation" required>
+                            <option value="">Select city</option>
+                            <option>Colombo</option>
+                            <option>Panadura</option>
+                            <option>Galle</option>
+                            <option>Matara</option>
+                            <option>Kandy</option>
+                            <option>Negombo</option>
+                        </select>
+                    </span>
+                </label>
+
+                <span class="field-divider"></span>
+
+                <label class="search-field">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <span>
+                        <small>To</small>
+
+                        <select id="toLocation" required>
+                            <option value="">Select city</option>
+                            <option>Galle</option>
+                            <option>Colombo</option>
+                            <option>Panadura</option>
+                            <option>Matara</option>
+                            <option>Kandy</option>
+                            <option>Negombo</option>
+                        </select>
+                    </span>
+                </label>
+
+                <span class="field-divider"></span>
+
+                <label class="search-field date-field">
+                    <i class="fa-regular fa-calendar-days"></i>
+
+                    <span>
+                        <small>Travel Date</small>
+                        <input type="date" id="travelDate" required>
+                    </span>
+                </label>
+
+                <button class="search-button" type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Benefits -->
+
+    <section class="benefits">
+
+        <article class="benefit">
+            <span class="benefit-icon yellow">
+                <i class="fa-solid fa-bolt"></i>
+            </span>
+
+            <div>
+                <strong>Fast Booking</strong>
+                <small>Quick and easy booking</small>
+            </div>
+        </article>
+
+        <article class="benefit">
+            <span class="benefit-icon green">
+                <i class="fa-solid fa-shield-halved"></i>
+            </span>
+
+            <div>
+                <strong>Secure Booking</strong>
+                <small>Your details stay safe</small>
+            </div>
+        </article>
+
+        <article class="benefit">
+            <span class="benefit-icon blue">
+                <i class="fa-solid fa-location-dot"></i>
+            </span>
+
+            <div>
+                <strong>Bus Tracking</strong>
+                <small>Find your bus location</small>
+            </div>
+        </article>
+
+        <article class="benefit">
+            <span class="benefit-icon sky">
+                <i class="fa-solid fa-headset"></i>
+            </span>
+
+            <div>
+                <strong>Friendly Support</strong>
+                <small>We are here to help</small>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- Available Buses -->
+
+    <section class="dashboard">
+
+        <div class="bus-column">
+
+            <div class="section-heading">
+
+                <div>
+                    <i class="fa-solid fa-bus-simple heading-icon"></i>
+                    <h2>Available Buses</h2>
+                </div>
+
+                <label class="sort-control">
+                    Sort by:
+
+                    <select id="sortBuses">
+                        <option value="price">Price: Low to High</option>
+                        <option value="time">Departure Time</option>
+                        <option value="seats">Available Seats</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <p class="results-note" id="resultsNote">
+                Popular routes and available buses
+            </p>
+
+            <div class="bus-list" id="busList"></div>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <aside class="side-column">
+
+            <section class="side-card location-card" id="location">
+
+                <h3>
+                    <i class="fa-solid fa-location-dot"></i>
+                    Your Location
+                </h3>
+
+                <div class="map-preview">
+
+                    <div class="map-grid"></div>
+
+                    <div class="map-road road-one"></div>
+                    <div class="map-road road-two"></div>
+
+                    <span class="map-pin start-pin">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+
+                    <span class="map-pin end-pin">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </span>
+
+                    <span class="map-label">Your location</span>
+                    <span class="map-city">Sri Lanka</span>
+
+                </div>
+
+                <button class="location-button" id="getLocation">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Use Current Location
+                </button>
+
+                <p class="location-status" id="locationStatus">
+                    Location has not been shared yet.
+                </p>
+
+            </section>
+
+            <section class="side-card quick-card">
+
+                <h3>
+                    <i class="fa-solid fa-bolt"></i>
+                    Quick Actions
+                </h3>
+
+                <button class="quick-button" data-action="bookings">
+                    View My Bookings
+                </button>
+
+                <button class="quick-button cancel-quick" data-action="cancel">
+                    Cancel Booking
+                </button>
+
+            </section>
+
+            <section class="side-card help-card">
+
+                <h3>Need Help?</h3>
+
+                <p>
+                    Check your booking details or contact our support team.
+                </p>
+
+                <a href="mailto:support@busbooking.example">
+                    Contact Support
+                </a>
+
+            </section>
+
+        </aside>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+
+<footer class="footer">
+
+    <a class="brand footer-brand" href="#">
+        <i class="fa-solid fa-bus-simple"></i>
+        <span>Bus Booking</span>
+    </a>
+
+    <p>
+        © <span id="year"></span>
+        Bus Booking System. Student project demo.
+    </p>
+
+    <div class="socials">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+
+</footer>
+
+<!-- Modal -->
+
+<div class="modal-backdrop" id="modalBackdrop">
+
+    <section class="modal">
+
+        <button class="modal-close" id="modalClose">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div id="modalContent"></div>
+
+    </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/app.js"></script>
+
 </body>
 </html>
