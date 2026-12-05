@@ -138,15 +138,10 @@ function saveBookings(items) {
 // TOAST MESSAGE
 
 function showToast(message) {
-
     const toast = $("toast");
-
     toast.textContent = message;
-
     toast.classList.add("show");
-
     setTimeout(() => {
-
         toast.classList.remove("show");
 
     }, 2600);
@@ -159,7 +154,6 @@ function showToast(message) {
 function showModal(html) {
 
     $("modalContent").innerHTML = html;
-
     $("modalBackdrop").classList.add("show");
 
 }
