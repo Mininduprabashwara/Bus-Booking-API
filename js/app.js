@@ -127,7 +127,6 @@ function getBookings() {
 
 
 function saveBookings(items) {
-
     localStorage.setItem(
         "busBookings",
         JSON.stringify(items)
