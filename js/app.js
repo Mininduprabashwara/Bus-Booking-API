@@ -108,11 +108,8 @@ $("year").textContent = new Date().getFullYear();
 // GLOBAL VARIABLES
 
 let currentBuses = [...busData];
-
 let selectedBus = null;
-
 let selectedSeats = [];
-
 let currentSearch = {
     from: "Colombo",
     to: "Galle",
@@ -121,10 +118,8 @@ let currentSearch = {
 
 
 // LOCAL STORAGE
-
 function getBookings() {
-
-    return JSON.parse(
+ return JSON.parse(
         localStorage.getItem("busBookings") || "[]"
     );
 
